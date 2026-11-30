@@ -31,7 +31,8 @@ click({ selectgroup: 'office' });
 click({ act: 'shareConfirm' });
 assert.equal(state().view, 'chat');
 assert.equal(state().groupId, 'office');
-assert.equal(state().groups.find(g => g.id === 'office').messages.at(-1).text, 'Shared Laptop B');
+assert.equal(state().groups.find(g => g.id === 'office').messages.at(-1).productId, 'B');
+assert.match(a.root.innerHTML, /You added Laptop B/);
 input('draft', 'I prefer Laptop B because it is lighter.');
 send();
 assert.equal(state().groups.find(g => g.id === 'office').messages.at(-1).text, 'I prefer Laptop B because it is lighter.');
@@ -86,5 +87,6 @@ c.click({ act: 'create' });
 assert.equal(c.state().groups.at(-1).products.includes('B'), true);
 c.click({ view: 'chat' });
 assert.match(c.root.innerHTML, /You shared Laptop B/);
+assert.equal(c.state().groups.at(-1).messages[0].productId, 'B');
 console.log('Flow checks passed: share, send, vote reason, remove/add link, invite, settings, create group.');
 
