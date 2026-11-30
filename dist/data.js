@@ -5,6 +5,6 @@ window.DATA={
   {id:'C',name:'Laptop C',retailName:'Lenovo IdeaPad Slim 5',price:72990,brand:'Lenovo',rating:'4.1',reviews:'532',weight:'1.46 kg',display:'14-inch FHD',processor:'Intel Core i5',memory:'16 GB',storage:'512 GB SSD'},
   {id:'D',name:'Laptop D',retailName:'ASUS Vivobook 15',price:59990,brand:'ASUS',rating:'4.0',reviews:'423',weight:'1.70 kg',display:'15.6-inch FHD',processor:'AMD Ryzen 5',memory:'8 GB',storage:'512 GB SSD'}],
  groups:[
-  {id:'family',name:'Family Laptop',icon:'FL',description:'Dad: Let’s compare A and B.　•　2 new',members:['You','Mom','Dad'],products:['A','B','C'],messages:[{by:'Mom',text:'Laptop A is cheaper.'},{by:'Dad',text:"Let's compare with Laptop B."},{by:'You',text:'We should compare the specs.'}]},
-  {id:'office',name:'Home Office Setup',icon:'♧',description:'Alex: Laptop B shared for review',members:['You','Alex'],products:['B'],messages:[{by:'Alex',text:'Laptop B shared for review.'}]}]
+  {id:'family',name:'Family Laptop',icon:'FL',description:'Comparing laptops for our family.',preview:'Dad: Let’s compare A and B.　•　2 new',members:['You','Mom','Dad'],products:['A','B','C'],messages:[{by:'Mom',text:'Laptop A is cheaper.'},{by:'Dad',text:"Let's compare with Laptop B."},{by:'You',text:'We should compare the specs.'}]},
+  {id:'office',name:'Home Office Setup',icon:'♧',description:'Products for our home office.',preview:'Alex: Laptop B shared for review',members:['You','Alex'],products:['B'],messages:[{by:'Alex',text:'Laptop B shared for review.'}]}]
 };

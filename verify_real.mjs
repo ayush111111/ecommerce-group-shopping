@@ -25,9 +25,17 @@ function click(dataset) {
 assert.match(phone.innerHTML, /GTA VI/);
 assert.match(phone.innerHTML, /Dell Inspiron 15/);
 assert.match(phone.innerHTML, /HP OmniBook 5 OLED/);
+assert.doesNotMatch(phone.innerHTML, /View details|Share with group|Add to group shortlist/);
 click({ product: 'A' });
 assert.match(phone.innerHTML, /Dell Inspiron 15/);
-assert.match(phone.innerHTML, /Add to group shortlist/);
+assert.match(phone.innerHTML, /Add to List/);
+assert.doesNotMatch(phone.innerHTML, /Add to group shortlist|Share with group/);
+click({ view: 'addList' });
+assert.match(phone.innerHTML, /Group Shopping/);
+click({ view: 'share' });
+assert.match(phone.innerHTML, /Share to Family Laptop/);
+click({ selectgroup: 'office' });
+assert.match(phone.innerHTML, /Share to Home Office Setup/);
 click({ view: 'home' });
 click({ product: 'B' });
 assert.match(phone.innerHTML, /HP OmniBook 5 OLED/);
@@ -43,7 +51,12 @@ assert.match(phone.innerHTML, /Laptop B/);
 click({ vote: 'B' });
 assert.match(phone.innerHTML, /Vote for Laptop B/);
 click({ act: 'vote' });
-assert.match(phone.innerHTML, /Vote ✓/);
+assert.equal(vm.runInContext('!!state.votes.B', context), true);
 click({ view: 'compare' });
 assert.match(phone.innerHTML, /class="compare"/);
+assert.doesNotMatch(phone.innerHTML, /View final choice|Vote for A/);
+for (const view of vm.runInContext('Object.keys(pages)', context)) {
+  vm.runInContext(`state.view=${JSON.stringify(view)}; render()`, context);
+  assert.match(phone.innerHTML, /class="bottom"/, `${view} did not render navigation`);
+}
 console.log('Smoke checks passed: navigation, chat, shortlist, vote, comparison.');
