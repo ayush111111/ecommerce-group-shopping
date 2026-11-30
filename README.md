@@ -7,3 +7,6 @@ The first visual correction uses the Figma home, groups, and Family Laptop chat 
 Implemented routes: home, groups, create group, invite, conversation, product detail, share product, shortlist, comparison, final choice, cart, settings, members, account, and lists. Chat messages append as DOM bubbles. Group creation, invites, product sharing, voting, adding a link, removal, settings edits, and cart changes update one in-memory state object. State resets on reload.
 
 Run `node verify_real.mjs` for a smoke check of navigation, chat, shortlist, voting, and comparison. This is not yet matched against all 112 Figma frames. The home promotion artwork and product renderings are still drawn approximations, and screenshot comparison and the full transition audit remain pending.
+
+Product cards on the home feed now open details by clicking the image, title, or View details. The Dell Inspiron 15 and HP OmniBook 5 OLED are both covered by 
+ode verify_real.mjs. The product detail page includes ratings, price, delivery, stock, specs, and working shortlist/share/cart actions. These are scripted prototype details, not live Amazon data.

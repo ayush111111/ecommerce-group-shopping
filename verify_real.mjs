@@ -23,6 +23,14 @@ function click(dataset) {
   handlers.click({ target: { closest: () => ({ dataset }) } });
 }
 assert.match(phone.innerHTML, /GTA VI/);
+assert.match(phone.innerHTML, /Dell Inspiron 15/);
+assert.match(phone.innerHTML, /HP OmniBook 5 OLED/);
+click({ product: 'A' });
+assert.match(phone.innerHTML, /Dell Inspiron 15/);
+assert.match(phone.innerHTML, /Add to group shortlist/);
+click({ view: 'home' });
+click({ product: 'B' });
+assert.match(phone.innerHTML, /HP OmniBook 5 OLED/);
 click({ view: 'groups' });
 assert.match(phone.innerHTML, /Family Laptop/);
 click({ group: 'family' });
