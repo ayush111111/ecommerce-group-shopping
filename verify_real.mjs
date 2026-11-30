@@ -51,7 +51,7 @@ assert.match(phone.innerHTML, /Laptop B/);
 click({ vote: 'B' });
 assert.match(phone.innerHTML, /Vote for Laptop B/);
 click({ act: 'vote' });
-assert.equal(vm.runInContext('!!state.votes.B', context), true);
+assert.equal(vm.runInContext('!!state.votes["family:B"]', context), true);
 click({ view: 'compare' });
 assert.match(phone.innerHTML, /class="compare"/);
 assert.doesNotMatch(phone.innerHTML, /View final choice|Vote for A/);
@@ -60,3 +60,4 @@ for (const view of vm.runInContext('Object.keys(pages)', context)) {
   assert.match(phone.innerHTML, /class="bottom"/, `${view} did not render navigation`);
 }
 console.log('Smoke checks passed: navigation, chat, shortlist, vote, comparison.');
+
