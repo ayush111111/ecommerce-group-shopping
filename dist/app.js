@@ -103,6 +103,12 @@ function overlay(x,y,w,h,lines,bg='#fff',size=13) {
   for(const [content,bold] of lines){const node=document.createElement(bold?'strong':'span');node.textContent=content;box.appendChild(node)}
   phone.appendChild(box);
 }
+function sentBubble(message){
+  const bubble=document.createElement('div');bubble.className='sent-bubble';bubble.style.cssText='left:76px;top:627px;width:299px;min-height:60px';
+  const author=document.createElement('strong');author.textContent='You';
+  const body=document.createElement('span');body.textContent=message;
+  bubble.appendChild(author);bubble.appendChild(body);phone.appendChild(bubble);
+}
 function addDynamicFields(screen) {
   const n=frameNumber(screen), name=screen.name;
   if(n===120||n===122){
@@ -125,8 +131,7 @@ function addDynamicResults(screen) {
     overlay(19,238,355,86,[[`✓ Invitation sent to ${state.invitee}`,true],[`${state.invitee} can join using the shared invitation.`,false]],'#dff3e6');
     overlay(33,496,300,47,[[state.invitee,true],['Invitation sent · Awaiting acceptance',false]]);
   }
-  if(state.sentMessage&&/Message Sent/.test(name))
-    overlay(76,627,299,60,[['You',true],[state.sentMessage,false]],'#e3f3fb');
+  if(state.sentMessage&&n===19)sentBubble(state.sentMessage);
   if(state.voteReason.trim()&&/Vote Recorded|Vote Without Reason/.test(name))
     overlay(28,392,330,29,[[`You: ${state.voteReason.trim()}`,false]]);
 }

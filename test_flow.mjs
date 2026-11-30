@@ -33,6 +33,7 @@ vm.runInContext("go('10:16')",context);
 click('Open 05 — Chat');assert.equal(frame(),'10:55');
 click('+ Message family...');assert.equal(frame(),'132:14');
 type('Message','I prefer Laptop B');click('Send');assert.equal(frame(),'10:554');
+const sentBubble=all(phone).find(e=>e.className==='sent-bubble');assert(sentBubble);assert.equal(sentBubble.children[0].textContent,'You');assert.equal(sentBubble.children[1].textContent,'I prefer Laptop B');
 click('3 Products');assert.equal(frame(),'10:107');
 click('Vote B');assert.equal(frame(),'155:275');
 click('Submit single vote');assert.equal(frame(),'161:93');
