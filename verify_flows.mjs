@@ -9,7 +9,7 @@ function app() {
     addEventListener(type, fn) { handlers[type] = fn; },
     querySelector() { return { value: 'A revised group description', focus() {}, scrollTo() {} }; }
   };
-  const ctx = { window: {}, document: { getElementById: () => root }, location: { hash: '' }, structuredClone, Date };
+  const ctx = { window: {}, document: { getElementById: () => root }, location: { hash: '' }, structuredClone, Date, setTimeout: () => {} };
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync('dist/data.js', 'utf8'), ctx);
   vm.runInContext(fs.readFileSync('dist/real.js', 'utf8'), ctx);

@@ -13,7 +13,7 @@ const context = {
   document: { getElementById: () => phone },
   location: { hash: '' },
   structuredClone,
-  Date,
+  Date, setTimeout: () => {},
 };
 vm.createContext(context);
 vm.runInContext(fs.readFileSync('dist/data.js', 'utf8'), context);
@@ -36,7 +36,7 @@ assert.match(phone.innerHTML, /HP OmniBook 5 OLED/);
 assert.doesNotMatch(phone.innerHTML, /View details|Share with group|Add to group shortlist/);
 click({ product: 'A' });
 assert.match(phone.innerHTML, /Dell Inspiron 15/);
-assert.match(phone.innerHTML, /Add to List/);
+assert.match(phone.innerHTML, /Save to List/);
 assert.doesNotMatch(phone.innerHTML, /Add to group shortlist|Share with group/);
 click({ view: 'addList' });
 assert.match(phone.innerHTML, /Group Shopping/);
@@ -55,11 +55,11 @@ handlers.input({ target: { id: 'draft', value: 'I prefer Laptop B because it is 
 handlers.submit({ target: { id: 'composer' }, preventDefault() {} });
 assert.match(phone.innerHTML, /<strong>You<\/strong><span>I prefer Laptop B because it is lighter\.<\/span>/);
 click({ view: 'shortlist' });
-assert.match(phone.innerHTML, /Laptop B/);
-click({ vote: 'B' });
-assert.match(phone.innerHTML, /Vote for Laptop B/);
+assert.match(phone.innerHTML, /HP OmniBook 5 OLED/);
+click({ vote: 'L1' });
+assert.match(phone.innerHTML, /Vote for HP OmniBook 5 OLED/);
 click({ act: 'vote' });
-assert.equal(vm.runInContext('!!state.votes["family:B"]', context), true);
+assert.equal(vm.runInContext('!!state.votes["family:L1"]', context), true);
 click({ view: 'compare' });
 assert.match(phone.innerHTML, /class="compare"/);
 assert.doesNotMatch(phone.innerHTML, /View final choice|Vote for A/);
