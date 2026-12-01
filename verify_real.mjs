@@ -22,7 +22,15 @@ vm.runInContext(fs.readFileSync('dist/real.js', 'utf8'), context);
 function click(dataset) {
   handlers.click({ target: { closest: () => ({ dataset }) } });
 }
-assert.match(phone.innerHTML, /GTA VI/);
+assert.match(phone.innerHTML, /Flat ₹100/);
+assert.match(phone.innerHTML, /On orders above ₹399/);
+assert.match(phone.innerHTML, /promo-grid/);
+assert.match(phone.innerHTML, /home-recommendations/);
+assert.match(phone.innerHTML, /class="bottom"/);
+assert.equal((phone.innerHTML.match(/<nav class="bottom">/g)||[]).length, 1);
+assert.match(phone.innerHTML, /brand\/wallet\.png/);
+assert.match(phone.innerHTML, /class="category-strip"/);
+assert.match(phone.innerHTML, /aayush - Bengaluru 560037/);
 assert.match(phone.innerHTML, /Dell Inspiron 15/);
 assert.match(phone.innerHTML, /HP OmniBook 5 OLED/);
 assert.doesNotMatch(phone.innerHTML, /View details|Share with group|Add to group shortlist/);
