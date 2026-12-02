@@ -2,7 +2,7 @@ window.DATA={
  seededVotes:{family:{L1:[{by:'Mom',reason:'Good value for the family.'},{by:'Dad',reason:'Light enough for travel.'}]},office:{L1:[{by:'Alex',reason:''}]}},
  preferenceDefaults:{budget:100000,needs:'Lightweight, 16 GB RAM'},
  preferenceUpdate:{by:'Dad',text:'Actually, keep it under 85k.',budget:85000},
- assistantSuggestion:{products:['L2','L4']},
+ assistantSuggestion:{products:['L2','L4'],lightweightUnderKg:1.5},
  chatDrafts:['Our budget is under ₹1 lakh.','Let’s find something light for travel.'],
  chatReplies:[{by:'Mom',text:"Looks nice! What's our budget?"},{by:'Dad',text:'Under 1 lakh, and it should be light, I travel a lot.'},{by:'Mom',text:'At least 16 GB RAM please.'}],
  products:[
