@@ -11,7 +11,7 @@ window.DATA={
   {id:'L2',image:'product-images/L2.png',name:'Lenovo IdeaPad Slim 5',retailName:'Lenovo IdeaPad Slim 5',price:74990,brand:'Lenovo',rating:'4.1',reviews:'532',weight:'1.7 kg',display:'14-inch',processor:'Intel i5 13th Gen',memory:'16 GB',storage:'512 GB'},
   {id:'L4',image:'product-images/L4.jpg',name:'Dell Inspiron 14',retailName:'Dell Inspiron 14',price:84990,brand:'Dell',rating:'4.3',reviews:'1284',weight:'1.35 kg',display:'14-inch',processor:'Intel Core Ultra 5',memory:'16 GB',storage:'512 GB'},
   {id:'L1',image:'product-images/L1.jpg',name:'HP OmniBook 5 OLED',retailName:'HP OmniBook 5 OLED',price:79990,brand:'HP',rating:'4.2',reviews:'162',weight:'1.29 kg',display:'14-inch OLED',processor:'Snapdragon X',memory:'16 GB',storage:'512 GB'},
-  {id:'D',image:'product-images/D.jpg',name:'ASUS Vivobook 15',retailName:'ASUS Vivobook 15',price:84990,brand:'ASUS',rating:'4.0',reviews:'423',weight:'1.5 kg',display:'14-inch FHD',processor:'Intel Core i5',memory:'16 GB',storage:'512 GB SSD'}],
+  {id:'D',image:'product-images/D.jpg',name:'ASUS Vivobook 15',retailName:'ASUS Vivobook 15',price:84990,brand:'ASUS',rating:'4.0',reviews:'423',weight:'1.5 kg',display:'15.6-inch FHD',processor:'Intel Core i5',memory:'16 GB',storage:'512 GB'}],
  groups:[
   {id:'family',name:'Family Laptop',icon:'FL',description:'Comparing laptops for our family.',preview:'Discussing our laptop preferences',members:['You','Mom','Dad'],products:['L1'],messages:[{by:'You',productId:'L1'}]},
   {id:'office',name:'Home Office Setup',icon:'♧',description:'Products for our home office.',preview:'Alex: HP OmniBook 5 OLED shared for review',members:['You','Alex'],products:['L1'],messages:[{by:'Alex',text:'HP OmniBook 5 OLED shared for review.'}]}]
