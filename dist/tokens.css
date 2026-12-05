@@ -1,0 +1,14 @@
+:root {
+  --amazon-ink: #0f1111;
+  --amazon-muted: #565959;
+  --amazon-link: #216e90;
+  --amazon-orange: #de7920;
+  --amazon-prime: #007eb9;
+  --amazon-border: #e4e6e6;
+  --amazon-image-bg: #f5f5f5;
+  --amazon-space-1: 4px;
+  --amazon-space-2: 8px;
+  --amazon-space-3: 12px;
+  --amazon-space-4: 16px;
+  --amazon-radius-card: 4px;
+}
